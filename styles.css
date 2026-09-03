@@ -1,0 +1,94 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: #cd358b; /* Light gray background */
+    color: #1f2937;            /* Dark charcoal text */
+    
+    /* Perfect centering using Flexbox */
+    /* display: grid; */
+    /* justify-content: center;
+    align-items: center; */
+    /* grid-template-columns: repeat(4, 2fr); */
+    gap: 5px;
+    min-height: 80vh;
+    padding: 10px;
+}
+
+/* 2. Card Component Layout */
+.card {
+    background-color: #0318ff;
+
+    padding: 24px;
+    border-radius: 12px;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+    
+    /* Align inner elements in a vertical stack */
+    display: flex;
+    flex-direction: column;
+    align-items: left;
+    text-align: left;
+}
+.game-board{
+    display: grid;
+    grid-template-columns: repeat(4,1fr);
+    grid-template-rows: repeat(3,1fr);
+    gap: 4px;
+    height: 100vh;
+}
+/* 3. Inner Element Spacing & Styles */
+.card-image-placeholder {
+    width: 100px;
+    height: 100px;
+    background-color: #00aaff;
+    border-radius: 50%; /* Makes the placeholder a perfect circle */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 0.8rem;
+    color: #6b7280;
+    margin-bottom: 16px;
+    text-align: center;
+
+}
+
+.title{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+}
+
+.card.flipped{
+    background: white;
+     /* Essential for responsiveness on mobile screens */
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+    /* Align in6ner elements in a vertical stack */
+   
+   
+    display: flex;
+    flex-direction: column;
+    align-items:center;
+    text-align: center;
+    justify-content: space-between;
+    cursor: pointer;
+}
+ 
+.card.flipped::after{
+    content: attr(data-values);
+    font-size: 70px;
+   
+   
+   
+}
+
+
+.card-hidden{
+    visibility: hidden;
+}
